@@ -31,7 +31,7 @@ for (const row of rows) {
   else if (fit.length > 1) note = `say which finish: ${fit.map((p) => p.finish).join(", ")}`;
   else {
     total += fit[0].price * count;
-    note = fit[0].basis === "uk_sales" ? `from ${fit[0].sales} UK sale${fit[0].sales === 1 ? "" : "s"}` : "our UK estimate";
+    note = fit[0].basis === "uk_sales" ? `from ${fit[0].sales} UK sale${fit[0].sales === 1 ? "" : "s"}` : "our estimate";
   }
   console.log(row.card.padEnd(32), String(count).padStart(3), "x", (fit.length === 1 ? pounds(fit[0].price) : "").padStart(10), "", note);
 }

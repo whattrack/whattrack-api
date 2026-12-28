@@ -41,7 +41,7 @@ with open(path, newline="", encoding="utf-8-sig") as f:
         else:
             p = fit[0]
             total += p["price"] * count
-            note = f"from {p['sales']} UK sale{'s' if p['sales'] != 1 else ''}" if p["basis"] == "uk_sales" else "our UK estimate"
+            note = f"from {p['sales']} UK sale{'s' if p['sales'] != 1 else ''}" if p["basis"] == "uk_sales" else "our estimate"
         price = pounds(fit[0]["price"]) if len(fit) == 1 else ""
         print(f"{row['card'][:32]:32} {count:3} x {price:>10}  {note}")
         priced.append({**row, "price": price, "note": note, "id": cards[0]["id"] if len(cards) == 1 else ""})

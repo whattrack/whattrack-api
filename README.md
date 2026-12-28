@@ -2,7 +2,7 @@
 
 **Prices in pounds for over 100,000 Pokémon cards, in your own app, in five lines of code.**
 
-**Real UK sales, in pounds.** When a card has sold in the UK in the last 90 days, its price comes from those sales, marked `uk_sales`. That is what cards really sold for in the UK, in pounds. It is not a dollar price converted. Without a recent UK sale you get our UK estimate, marked `estimate`, so your app always knows which it has.
+**Real UK sales, in pounds.** When a card has sold in the UK in the last 90 days, its price comes from those sales, marked `uk_sales`. That is what cards really sold for in the UK, in pounds. It is not a dollar price converted. Without a recent UK sale you get our estimate, marked `estimate`, so your app always knows which it has.
 
 ```python
 from whattrack import WhatTrack, pounds
@@ -19,7 +19,7 @@ Pikachu ex, 30th Celebration: £26.50 from 16 UK sales
 
 That is a real answer, from 28 December 2026.
 
-- **No guessing.** Each price tells you how many UK sales stand behind it, the lowest, the highest and the day of the newest, or that it is our UK estimate.
+- **No guessing.** Each price tells you how many UK sales stand behind it, the lowest, the highest and the day of the newest, or that it is our estimate.
 - **Small.** Python and JavaScript, TypeScript types included. No dependencies; Python needs one package for the live connection only.
 - **Live, if you want it.** Follow up to 500 cards and get new prices the moment we have them. The client reconnects by itself and catches up on what you missed.
 
@@ -119,7 +119,7 @@ Every error is a `WhatTrackError` with a `code` for your program and a sentence 
 | Use | personal, with a “Prices by WhatTrack” link | personal and non-commercial | commercial | personal; commercial with Business |
 | | [Get a free key](https://whattrack.io/api/signup/?plan=free) | [Choose Developer](https://whattrack.io/api/signup/?plan=developer) | [Choose Business](https://whattrack.io/api/signup/?plan=business) | [Go Live](https://whattrack.io/api/signup/?plan=live) |
 
-Pay by the year and two months are free. Live works on its own or added to Developer or Business. A card asked for with `prices` counts as one request. Most prices are our UK estimates so far, each marked as one, and some cards have no price yet; a free key shows you what yours have. Paid plans are for buyers with a billing address in the UK. Prices are a guide, not a valuation. [All about the plans](https://whattrack.io/api/#plans)
+Pay by the year and two months are free. Live works on its own or added to Developer or Business. A card asked for with `prices` counts as one request. Most prices are our estimates so far, each marked as one, and some cards have no price yet; a free key shows you what yours have. Paid plans are for buyers with a billing address in the UK. Prices are a guide, not a valuation. [All about the plans](https://whattrack.io/api/#plans)
 
 ## Keep your key secret
 

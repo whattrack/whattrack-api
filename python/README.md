@@ -2,7 +2,7 @@
 
 **Prices in pounds for over 100,000 Pokémon cards, in your own app, in five lines of Python.**
 
-**Real UK sales, in pounds.** When a card has sold in the UK in the last 90 days, its price comes from those sales, marked `uk_sales`. That is what cards really sold for in the UK, in pounds. It is not a dollar price converted. Without a recent UK sale you get our UK estimate, marked `estimate`, so your app always knows which it has.
+**Real UK sales, in pounds.** When a card has sold in the UK in the last 90 days, its price comes from those sales, marked `uk_sales`. That is what cards really sold for in the UK, in pounds. It is not a dollar price converted. Without a recent UK sale you get our estimate, marked `estimate`, so your app always knows which it has.
 
 ```python
 from whattrack import WhatTrack, pounds
@@ -39,6 +39,6 @@ All calls and plans: [github.com/whattrack/whattrack-api](https://github.com/wha
 
 ## Good to know
 
-Most prices are our UK estimates so far, each marked as one, and some cards have no price yet; a free key shows you what yours have. The Free and Developer plans are for personal and non-commercial use, Business is for anything that earns money. Paid plans are for buyers with a billing address in the UK. Prices are a guide, not a valuation.
+Most prices are our estimates so far, each marked as one, and some cards have no price yet; a free key shows you what yours have. The Free and Developer plans are for personal and non-commercial use, Business is for anything that earns money. Paid plans are for buyers with a billing address in the UK. Prices are a guide, not a valuation.
 
 The code is under the MIT licence. The prices stay under the [API terms](https://whattrack.io/api/terms/). Made by HiveCore Ltd, trading as WhatTrack: support@whattrack.io. Independent, not affiliated with, endorsed or sponsored by Nintendo or The Pokémon Company.

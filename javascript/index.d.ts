@@ -15,7 +15,7 @@ export interface Price {
   low: number | null;
   /** In pence */
   high: number | null;
-  /** Real UK sales, or our UK estimate because we saw no UK sale lately */
+  /** Real UK sales, or our estimate because we saw no UK sale lately */
   basis: "uk_sales" | "estimate";
   last_sold: string | null;
 }
