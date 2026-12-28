@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whattrack"
+version = "0.1.0"
+description = "Pokémon card prices in pounds: a small client for the WhatTrack price API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "HiveCore Ltd", email = "support@whattrack.io" }]
+keywords = ["pokemon", "tcg", "card prices", "api", "gbp", "uk"]
+dependencies = []
+
+[project.optional-dependencies]
+live = ["websockets>=15"]
+
+[project.urls]
+Homepage = "https://whattrack.io/api/"
+Documentation = "https://whattrack.io/api/docs/"
+Source = "https://github.com/whattrack/whattrack-api"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+whattrack = ["py.typed"]

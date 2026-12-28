@@ -1,0 +1,39 @@
+{
+  "name": "whattrack",
+  "version": "0.1.0",
+  "description": "Pokémon card prices in pounds: a small client for the WhatTrack price API",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./javascript/index.d.ts",
+      "default": "./javascript/index.js"
+    }
+  },
+  "types": "./javascript/index.d.ts",
+  "files": [
+    "javascript/index.js",
+    "javascript/index.d.ts"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test javascript/test/*.test.js"
+  },
+  "keywords": [
+    "pokemon",
+    "tcg",
+    "card-prices",
+    "price-api",
+    "gbp",
+    "uk"
+  ],
+  "author": "HiveCore Ltd <support@whattrack.io>",
+  "license": "MIT",
+  "homepage": "https://whattrack.io/api/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whattrack/whattrack-api.git"
+  }
+}
