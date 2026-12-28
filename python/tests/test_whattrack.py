@@ -96,6 +96,17 @@ class Requests(unittest.TestCase):
             self.wt.prices(["a"], basis=basis)
             self.assertEqual(Api.seen[-1][3], body)
 
+    def test_badge(self):
+        a = "0255cf83-94c8-4c67-b06f-71b852209fdf"
+        self.assertEqual(whattrack.badge(a), f'<a href="https://whattrack.io/card/{a}" rel="nofollow"><img src="https://whattrack.io/card/badge/{a}.svg" width="360" height="80" alt="UK card price on WhatTrack" loading="lazy"></a>')
+        self.assertEqual(whattrack.badge(a, "holo", grader="PSA", grade="10", name="Mew [1]", markdown=True), f"[![Mew \\[1\\]: UK price on WhatTrack](https://whattrack.io/card/badge/{a}.svg?p=holo-PSA-10)](https://whattrack.io/card/{a})")
+        self.assertIn(".svg?p=holo&amp;theme=light\"", whattrack.badge(a, "holo", light=True))
+        self.assertNotIn("<script>", whattrack.badge(a, name='"><script>'))
+        for bad in ("pikachu", a + '"', ""):
+            self.assertRaises(ValueError, whattrack.badge, bad)
+        self.assertRaises(ValueError, whattrack.badge, a, grade="10")
+        self.assertEqual(Api.seen, [])
+
     def test_other_addresses(self):
         for call, path in ((lambda: self.wt.sets(lang="ja"), "/v2/sets?lang=ja"), (self.wt.usage, "/v2/usage"), (lambda: self.wt.sales("a", days=7), "/v2/cards/a/sales?days=7&limit=100"), (lambda: self.wt.sales(before="1.5"), "/v2/sales?limit=100&before=1.5"), (lambda: self.wt.card("../x"), "/v2/cards/..%2Fx")):
             self.say(200, {})

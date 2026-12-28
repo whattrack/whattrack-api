@@ -187,7 +187,7 @@ export class WhatTrack {
   async #call(path, query = {}, body) {
     const url = new URL(this.#base + path);
     for (const [name, value] of Object.entries(query)) if (value !== undefined && value !== null && value !== "") url.searchParams.set(name, value);
-    const headers = { Authorization: `Bearer ${this.#key}`, Accept: "application/json", "User-Agent": "whattrack-js/0.1.2" };
+    const headers = { Authorization: `Bearer ${this.#key}`, Accept: "application/json", "User-Agent": "whattrack-js/0.1.3" };
     if (body) headers["Content-Type"] = "application/json";
     for (let tries = 1; ; tries++) {
       let error;

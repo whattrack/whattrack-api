@@ -68,6 +68,8 @@ console.log(`${card.name}, ${card.set.name}: ${pounds(p.price)} from ${p.sales} 
 | `wt.usage()` | `wt.usage()` | Your plan and what is left today |
 | `wt.live(ids)` | `wt.live(ids)` | New prices as they come (Live) |
 
+Only want to show a price on your page? The [price badge](https://whattrack.io/badge/) is a picture with a link: `whattrack.badge(id)` in Python, or one line of HTML. No key needed.
+
 Prices are whole pence, so `2650` is £26.50. Apart from `price`, every call returns the answer just as the [docs](https://whattrack.io/api/docs/) show it. The same as a file for your tools: [openapi.json](https://whattrack.io/api/docs/openapi.json).
 
 ## Live: know the moment your cards move

@@ -33,6 +33,7 @@ No dependencies, fully typed, Python 3.10 or newer.
 - **Real sales only, no estimates.** `wt.prices(ids, basis="uk_sales")`, and the same with `search`, `card` and `price`.
 - **Know the moment your cards move.** `wt.live(ids)` sends you new prices the moment we have them, reconnects by itself and catches up on what you missed. Needs the plan [Live](https://whattrack.io/api/#live) and `pip install "whattrack[live]"`. [Example](https://github.com/whattrack/whattrack-api/blob/main/python/examples/watch_my_cards.py)
 - **See the sales themselves.** `wt.sales(id)` gives you the single UK live-show sales of a card, with the plan [Business](https://whattrack.io/api/#plans).
+- **Put a live price on your page.** `whattrack.badge(id)` gives you a picture of the price with a link, as HTML or with `markdown=True` for a README. No key needed. [What it looks like](https://whattrack.io/badge/)
 - **Read errors that help.** `NoPriceYet`, `LimitReached` with the seconds to wait, `WrongKey` with the link to a new one.
 
 All calls and plans: [github.com/whattrack/whattrack-api](https://github.com/whattrack/whattrack-api). Every field: [docs](https://whattrack.io/api/docs/).
