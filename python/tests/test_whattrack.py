@@ -86,6 +86,16 @@ class Requests(unittest.TestCase):
         self.assertEqual([len(x[3]["ids"]) for x in Api.seen], [100, 100, 50])
         self.assertEqual((len(r["cards"]), r["unknown"], r["currency"]), (249, ["7"], "GBP"))
 
+    def test_uk_sales_only(self):
+        for call, path in ((lambda: self.wt.search("x", basis="uk_sales"), "/v2/cards?q=x&basis=uk_sales&limit=20&offset=0"), (lambda: self.wt.price("a", basis="uk_sales"), "/v2/cards/a?basis=uk_sales")):
+            self.say(200, {"card": {**CARD, "prices": CARD["prices"][:1]}})
+            call()
+            self.assertEqual(Api.seen[-1][1], path)
+        for basis, body in (("uk_sales", {"ids": ["a"], "basis": "uk_sales"}), (None, {"ids": ["a"]})):
+            self.say(200, {"cards": {}, "unknown": []})
+            self.wt.prices(["a"], basis=basis)
+            self.assertEqual(Api.seen[-1][3], body)
+
     def test_other_addresses(self):
         for call, path in ((lambda: self.wt.sets(lang="ja"), "/v2/sets?lang=ja"), (self.wt.usage, "/v2/usage"), (lambda: self.wt.sales("a", days=7), "/v2/cards/a/sales?days=7&limit=100"), (lambda: self.wt.sales(before="1.5"), "/v2/sales?limit=100&before=1.5"), (lambda: self.wt.card("../x"), "/v2/cards/..%2Fx")):
             self.say(200, {})

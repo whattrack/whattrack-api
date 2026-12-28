@@ -64,31 +64,31 @@ export class WhatTrack {
     this.#WebSocket = WebSocket;
   }
 
-  /** Find cards by name, number or both: search("pikachu 149") */
-  search(q = "", { lang, set, priced, limit, offset } = {}) {
-    return this.#call("/v2/cards", { q, lang, set, priced: priced ? 1 : undefined, limit, offset });
+  /** Find cards by name, number or both: search("pikachu 149"). With basis "uk_sales": real sales only, no estimates. */
+  search(q = "", { lang, set, priced, basis, limit, offset } = {}) {
+    return this.#call("/v2/cards", { q, lang, set, priced: priced ? 1 : undefined, basis, limit, offset });
   }
 
-  /** One card with all its prices. */
-  card(cardId) {
-    return this.#call(`/v2/cards/${encodeURIComponent(cardId)}`);
+  /** One card with all its prices, or with basis "uk_sales" only those from UK sales. */
+  card(cardId, { basis } = {}) {
+    return this.#call(`/v2/cards/${encodeURIComponent(cardId)}`, { basis });
   }
 
   /** One single price of a card; the ungraded one unless you name grader and grade. Throws NoPriceYet if there is none. */
-  async price(cardId, { finish, grader = null, grade = null } = {}) {
-    const { card } = await this.card(cardId);
+  async price(cardId, { finish, grader = null, grade = null, basis } = {}) {
+    const { card } = await this.card(cardId, { basis });
     const fit = card.prices.filter((p) => (finish === undefined || p.finish === finish) && p.grader === grader && p.grade === grade);
     if (!fit.length) throw new NoPriceYet("We have no such price for this card yet.", { code: "no_price" });
     if (fit.length > 1) throw new WhatTrackError(`This card has several prices. Say which finish: ${fit.map((p) => p.finish).join(", ")}`, { code: "which_finish" });
     return fit[0];
   }
 
-  /** Many cards at once, any number. Counts one request per card. */
-  async prices(cardIds) {
+  /** Many cards at once, any number. Counts one request per card. With basis "uk_sales" a card without a UK sale has an empty list. */
+  async prices(cardIds, { basis } = {}) {
     const ids = [...new Set(cardIds)];
     let whole = { cards: {}, unknown: [] };
     for (let i = 0; i < ids.length; i += 100) {
-      const part = await this.#call("/v2/prices", {}, { ids: ids.slice(i, i + 100) });
+      const part = await this.#call("/v2/prices", {}, { ids: ids.slice(i, i + 100), basis });
       whole = { ...part, cards: { ...whole.cards, ...part.cards }, unknown: [...whole.unknown, ...part.unknown] };
     }
     return whole;
@@ -187,7 +187,7 @@ export class WhatTrack {
   async #call(path, query = {}, body) {
     const url = new URL(this.#base + path);
     for (const [name, value] of Object.entries(query)) if (value !== undefined && value !== null && value !== "") url.searchParams.set(name, value);
-    const headers = { Authorization: `Bearer ${this.#key}`, Accept: "application/json", "User-Agent": "whattrack-js/0.1.0" };
+    const headers = { Authorization: `Bearer ${this.#key}`, Accept: "application/json", "User-Agent": "whattrack-js/0.1.1" };
     if (body) headers["Content-Type"] = "application/json";
     for (let tries = 1; ; tries++) {
       let error;

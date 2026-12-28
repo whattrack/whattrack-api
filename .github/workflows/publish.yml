@@ -1,0 +1,66 @@
+# Runs when a release is published on GitHub: tests, then PyPI and npm by trusted publishing. No key is stored anywhere.
+name: publish
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: The release tag must be the version in the code
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: test "$TAG" = "v$(node -p "require('./package.json').version")"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install build twine
+      - run: python -m build python
+      - run: twine check --strict python/dist/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: python
+          path: python/dist/
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: python
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
+
+  npm:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # trusted publishing needs npm 11.5.1 or newer
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Publish, unless this version is there already
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$(npm view "whattrack@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+            echo "whattrack $VERSION is on npm already"
+          else
+            npm publish --access public
+          fi

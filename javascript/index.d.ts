@@ -15,7 +15,7 @@ export interface Price {
   low: number | null;
   /** In pence */
   high: number | null;
-  /** Real UK sales, or our estimate because we saw no UK sale lately */
+  /** Real UK sales, or our UK estimate because we saw no UK sale lately */
   basis: "uk_sales" | "estimate";
   last_sold: string | null;
 }
@@ -104,11 +104,11 @@ export class WhatTrack {
   constructor(options?: Options);
   /** What is left of your plan, from the last answer */
   limits: Limits;
-  search(q?: string, options?: { lang?: string; set?: string; priced?: boolean; limit?: number; offset?: number }): Promise<Answer & { found: number; cards: Card[] }>;
-  card(cardId: string): Promise<Answer & { asked?: string; card: Card }>;
+  search(q?: string, options?: { lang?: string; set?: string; priced?: boolean; basis?: "uk_sales"; limit?: number; offset?: number }): Promise<Answer & { found: number; cards: Card[] }>;
+  card(cardId: string, options?: { basis?: "uk_sales" }): Promise<Answer & { asked?: string; card: Card }>;
   /** Throws NoPriceYet if there is none */
-  price(cardId: string, options?: { finish?: Finish; grader?: string | null; grade?: string | null }): Promise<Price>;
-  prices(cardIds: Iterable<string>): Promise<Answer & { cards: Record<string, { id: string; prices: Price[] }>; unknown: string[] }>;
+  price(cardId: string, options?: { finish?: Finish; grader?: string | null; grade?: string | null; basis?: "uk_sales" }): Promise<Price>;
+  prices(cardIds: Iterable<string>, options?: { basis?: "uk_sales" }): Promise<Answer & { cards: Record<string, { id: string; prices: Price[] }>; unknown: string[] }>;
   sets(options?: { lang?: string }): Promise<Answer & { sets: CardSet[] }>;
   /** Plan Business */
   sales(cardId?: string | null, options?: { days?: number; limit?: number; before?: string }): Promise<Answer & { id?: string; sales: Sale[]; next?: string | null }>;

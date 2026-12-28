@@ -21,7 +21,7 @@ for m in wt.live(ids, since=since):
     elif m["type"] == "price":
         name = names.get(m["card_id"], m["card_id"])
         was, now = (pounds(x) if x is not None else "no price" for x in (m["was"], m["price"]))
-        print(f"{name} ({m['finish']}): {was} -> {now}{'  (our estimate)' if m['basis'] == 'estimate' else ''}")
+        print(f"{name} ({m['finish']}): {was} -> {now}{'  (our UK estimate)' if m['basis'] == 'estimate' else ''}")
     elif m["type"] == "sale":
         print(f"{names.get(m['card_id'], m['card_id'])} ({m['finish']}) just sold for {pounds(m['price'])}")
     if "id" in m:

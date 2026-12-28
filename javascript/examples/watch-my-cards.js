@@ -11,6 +11,6 @@ const show = (pence) => (pence === null ? "no price" : pounds(pence));
 
 for await (const m of wt.live(ids)) {
   if (m.type === "subscribed") console.log(`Watching ${m.cards} cards. Stop with Ctrl+C.`);
-  if (m.type === "price") console.log(`${names.get(m.card_id) ?? m.card_id} (${m.finish}): ${show(m.was)} -> ${show(m.price)}${m.basis === "estimate" ? "  (our estimate)" : ""}`);
+  if (m.type === "price") console.log(`${names.get(m.card_id) ?? m.card_id} (${m.finish}): ${show(m.was)} -> ${show(m.price)}${m.basis === "estimate" ? "  (our UK estimate)" : ""}`);
   if (m.type === "sale") console.log(`${names.get(m.card_id) ?? m.card_id} (${m.finish}) just sold for ${pounds(m.price)}`);
 }

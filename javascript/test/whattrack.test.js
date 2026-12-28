@@ -1,5 +1,6 @@
 // Runs without a key and without the internet: a stand-in for fetch and for WebSocket plays the API.
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { LimitReached, NoPriceYet, NotFound, PlanNeeded, Unavailable, WhatTrack, WhatTrackError, WrongKey, pounds } from "../index.js";
 
@@ -53,6 +54,17 @@ test("many cards go in parts of 100", async () => {
   assert.deepEqual([Object.keys(r.cards).length, r.unknown, r.currency], [249, ["7"], "GBP"]);
 });
 
+test("UK sales only", async () => {
+  const none = [200, { cards: {}, unknown: [] }];
+  const { wt, seen } = api([200, {}], [200, { card: { ...card, prices: card.prices.slice(0, 1) } }], none, none);
+  await wt.search("x", { basis: "uk_sales" });
+  await wt.price("a", { basis: "uk_sales" });
+  await wt.prices(["a"], { basis: "uk_sales" });
+  await wt.prices(["a"]);
+  assert.deepEqual(seen.slice(0, 2).map((s) => s.path), ["/v2/cards?q=x&basis=uk_sales", "/v2/cards/a?basis=uk_sales"]);
+  assert.deepEqual(seen.slice(2).map((s) => JSON.parse(s.body)), [{ ids: ["a"], basis: "uk_sales" }, { ids: ["a"] }]);
+});
+
 test("other addresses", async () => {
   const calls = [[(w) => w.sets({ lang: "ja" }), "/v2/sets?lang=ja"], [(w) => w.usage(), "/v2/usage"], [(w) => w.sales("a", { days: 7 }), "/v2/cards/a/sales?days=7"], [(w) => w.sales(null, { before: "1.5" }), "/v2/sales?before=1.5"], [(w) => w.card("../x"), "/v2/cards/..%2Fx"]];
   for (const [call, path] of calls) {
@@ -82,6 +94,14 @@ test("the key", () => {
   process.env.WHATTRACK_KEY = KEY;
   assert.doesNotMatch(JSON.stringify(new WhatTrack()), new RegExp(KEY));
   if (before === undefined) delete process.env.WHATTRACK_KEY; else process.env.WHATTRACK_KEY = before;
+});
+
+test("one version everywhere", async () => {
+  const { version } = JSON.parse(await readFile(new URL("../../package.json", import.meta.url), "utf8"));
+  const { wt, seen } = api([200, {}]);
+  await wt.usage();
+  assert.equal(seen[0].headers["User-Agent"], `whattrack-js/${version}`);
+  assert.equal((await readFile(new URL("../../python/src/whattrack/_version.py", import.meta.url), "utf8")).trim(), `__version__ = "${version}"`);
 });
 
 test("pounds", () => assert.deepEqual([pounds(5), pounds(123456)], ["£0.05", "£1,234.56"]));
