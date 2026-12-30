@@ -43,10 +43,13 @@ function picture(id, big) {
   return el('span', { class: 'pic' }, img);
 }
 
-/** The price shown first: ungraded, from UK sales if there are any, most sales first. */
+// The ordinary print comes first: a first edition can cost many times as much.
+const rare = (p) => ({ normal: 0, holo: 0, reverse_holo: 1 })[p.finish] ?? 2;
+
+/** The price shown first: ungraded, the ordinary print, from UK sales if there are any, most sales first. */
 function first(prices) {
   const plain = prices.filter((p) => !p.grader);
-  return [...plain].sort((a, b) => (b.basis === 'uk_sales') - (a.basis === 'uk_sales') || b.sales - a.sales)[0] ?? null;
+  return [...plain].sort((a, b) => rare(a) - rare(b) || (b.basis === 'uk_sales') - (a.basis === 'uk_sales') || b.sales - a.sales)[0] ?? null;
 }
 
 function status(s) {
@@ -151,7 +154,12 @@ function keyForm(button) {
       input.value = '';
       home();
     } catch (x) {
-      said.textContent = x?.code === 'wrong_key' ? 'This key is not valid. Please copy it again, it starts with wtk_.' : x?.code === 'offline' ? 'WhatTrack could not be reached, so the key was not saved. Please try again.' : x?.code === 'stopped' ? 'The program app.py is not running any more. Please start it again.' : 'The key could not be saved on this computer.';
+      said.textContent = {
+        wrong_key: 'This key is not valid. Please copy it again, it starts with wtk_.',
+        minute_limit: `Too many requests at once, so the key was not saved. Please try again in ${x?.wait ?? 60} seconds.`,
+        offline: 'WhatTrack could not be reached, so the key was not saved. Please try again.',
+        stopped: 'The program app.py is not running any more. Please start it again.',
+      }[x?.code] ?? 'The key could not be saved. Please try again.';
       said.hidden = false;
     }
   } }, el('label', {}, 'Your key', input), said, el('div', { class: 'row' }, el('button', { class: 'btn' }, button)));
