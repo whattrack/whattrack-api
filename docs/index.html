@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Collection: what are your Pokémon cards worth in the UK?</title>
+<meta name="description" content="A sample application for the WhatTrack price API. Add your Pokémon cards and see what they sell for in the UK, from live shows and other UK sales.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://whattrack.io; connect-src https://api.whattrack.io; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://whattrack.io"><img src="icon.png" alt="" width="30" height="30">WhatTrack</a>
+  <nav><a href="https://github.com/whattrack/whattrack-api/tree/main/docs">See the code</a><a href="https://whattrack.io/api/">The price API</a></nav>
+</header>
+<main>
+  <section class="top">
+    <div>
+      <h1>My Collection</h1>
+      <p id="count" class="muted"></p>
+      <p id="total" class="total" aria-live="polite"></p>
+      <p id="basis" class="muted"></p>
+    </div>
+    <div id="box" class="box"></div>
+  </section>
+  <p id="say" class="say" role="status" hidden></p>
+  <section id="adding">
+    <form id="find" role="search">
+      <input id="q" type="search" placeholder="Add a card: name, number or both" aria-label="Find a card to add" maxlength="100" autocomplete="off" spellcheck="false">
+      <button class="btn">Find</button>
+    </form>
+    <div id="found" aria-live="polite"></div>
+  </section>
+  <ul id="cards" class="cards"></ul>
+  <p class="row end"><button id="empty" class="link">Remove all cards</button><button id="sample" class="link">Back to the sample cards</button></p>
+</main>
+<footer>
+  <p><a href="https://whattrack.io">Prices by WhatTrack</a>. Prices are a guide, not a valuation.</p>
+  <p>Your cards and your key stay in this browser. The key is sent to the WhatTrack API only. No tracking.</p>
+  <p>WhatTrack is independent and not affiliated with, endorsed or sponsored by Nintendo or The Pokémon Company.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
