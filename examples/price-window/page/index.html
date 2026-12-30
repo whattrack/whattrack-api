@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>WhatTrack</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="home" class="brand" title="Start page"><img src="icon.png" alt="" width="30" height="30">WhatTrack</button>
+  <form id="find" role="search">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.700"/><path d="M13 13l5 5"/></svg>
+    <input id="q" type="search" placeholder="Name, number or both, then press Enter" aria-label="Search for a card" maxlength="100" autocomplete="off" spellcheck="false">
+  </form>
+  <button id="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M15 6h2M3 14h2M10 14h7"/><circle cx="12.500" cy="6" r="2.200"/><circle cx="7.500" cy="14" r="2.200"/></svg></button>
+</header>
+<main id="page" tabindex="-1" aria-live="polite"></main>
+<footer><span id="day"></span><a href="https://whattrack.io" target="_blank" rel="noopener">Prices by WhatTrack</a><span id="left"></span></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

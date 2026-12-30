@@ -92,6 +92,7 @@ Python needs `pip install websockets` for this, JavaScript needs Node 22.
 
 ## Examples that do something
 
+- **A window with prices:** search, prices and top movers in your browser, ready to use: [price window](examples/price-window)
 - **What is my collection worth?** Prices a CSV file: [Python](python/examples/price_my_collection.py), [JavaScript](javascript/examples/price-my-collection.js)
 - **Tell me when one of my cards moves:** [Python](python/examples/watch_my_cards.py), [JavaScript](javascript/examples/watch-my-cards.js)
 
