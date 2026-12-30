@@ -1,7 +1,5 @@
 # WhatTrack API: Pokémon card prices in pounds
 
-**We're on Product Hunt today.** [Come and say what you think.](https://www.producthunt.com/posts/whattrack)
-
 **Pokémon card prices from real UK sales, in pounds, in your own app, in five lines of code.**
 
 **Real UK sales, in pounds.** When a card has sold in the UK in the last 90 days, its price comes from those sales, marked `uk_sales`. That is what cards really sold for in the UK, in pounds. It is not a dollar price converted. Without a recent UK sale you get our estimate, marked `estimate`, so your app always knows which it has.
