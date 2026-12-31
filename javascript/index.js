@@ -1,4 +1,4 @@
-// Pokémon card prices in pounds. Docs: https://whattrack.io/api/docs/
+// Real UK Pokémon card prices. Docs: https://whattrack.io/api/docs/
 
 /** Every error of this package. `code` is for your program, the text is for you. */
 export class WhatTrackError extends Error {

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "whattrack"
 dynamic = ["version"]
-description = "Pokémon card prices in pounds: a small client for the WhatTrack price API"
+description = "Real UK Pokémon card prices from live shows: a small client for the WhatTrack price API"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
